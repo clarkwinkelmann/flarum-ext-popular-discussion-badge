@@ -16,7 +16,7 @@ function discussionMatchesConditions(discussion, conditions) {
             case 'comments':
                 return discussion.commentCount() >= value;
             case 'views':
-                // `views` is from flarumite/simple-discussion-views while `viewCount` is from michaelbelgium/flarum-discussion-views
+                // `views` is from fof/discussion-views while `viewCount` is from michaelbelgium/flarum-discussion-views
                 return discussion.attribute('views') >= value || discussion.attribute('viewCount') >= value;
             default:
                 console.warn('Unknown popular discussion criteria ' + key);

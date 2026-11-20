@@ -7,10 +7,9 @@ namespace ClarkWinkelmann\PopularDiscussionBadge\Events;
  */
 class DiscussionBecamePopular
 {
-    public $discussionId;
-
-    public function __construct($discussionId)
+    public function __construct(
+        public int $discussionId
+    )
     {
-        $this->discussionId = $discussionId;
     }
 }

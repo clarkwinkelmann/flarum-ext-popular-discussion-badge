@@ -8,11 +8,11 @@
     "type": "flarum-extension",
     "license": "MIT",
     "require": {
-        "flarum/core": "^1.2",
+        "flarum/core": "^2.0",
         "ext-json": "*"
     },
     "suggest": {
-        "flarumite/simple-discussion-views": "For popular conditions based on number of views",
+        "fof/discussion-views": "For popular conditions based on number of views",
         "michaelbelgium/flarum-discussion-views": "For popular conditions based on number of views, including timeframe"
     },
     "authors": [
@@ -42,12 +42,9 @@
                 "color": "#fff"
             },
             "optional-dependencies": [
-                "flarumite/simple-discussion-views",
+                "fof/discussion-views",
                 "michaelbelgium/flarum-discussion-views"
             ]
-        },
-        "flagrow": {
-            "discuss": "https://discuss.flarum.org/d/24490"
         }
     }
 }

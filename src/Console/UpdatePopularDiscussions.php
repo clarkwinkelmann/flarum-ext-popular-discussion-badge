@@ -1,6 +1,6 @@
 <?php
 
-namespace ClarkWinkelmann\PopularDiscussionBadge\Commands;
+namespace ClarkWinkelmann\PopularDiscussionBadge\Console;
 
 use Carbon\Carbon;
 use ClarkWinkelmann\PopularDiscussionBadge\Events\DiscussionBecamePopular;
@@ -18,7 +18,7 @@ class UpdatePopularDiscussions extends Command
     protected $signature = 'clarkwinkelmann:popular-discussions';
     protected $description = 'Updates which discussions are popular';
 
-    public function handle(SettingsRepositoryInterface $settings)
+    public function handle(SettingsRepositoryInterface $settings): void
     {
         if ($settings->get('clarkwinkelmann-popular-discussion-badge.mode') !== 'scheduler') {
             $this->warn('The extension is not in scheduler mode. The computation done here might be ignored');
@@ -124,10 +124,10 @@ class UpdatePopularDiscussions extends Command
         // Dispatch events
         $events = resolve(Dispatcher::class);
         foreach ($newPopularDiscussionIds as $discussionId) {
-            $events->dispatch(new DiscussionBecamePopular($discussionId));
+            $events->dispatch(new DiscussionBecamePopular((int)$discussionId));
         }
         foreach ($noLongerPopularDiscussionIds as $discussionId) {
-            $events->dispatch(new DiscussionIsNoLongerPopular($discussionId));
+            $events->dispatch(new DiscussionIsNoLongerPopular((int)$discussionId));
         }
     }
 }
