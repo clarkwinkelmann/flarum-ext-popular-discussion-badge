@@ -22,7 +22,7 @@ It requires either `michaelbelgium/flarum-discussion-views` or `fof/discussion-v
 ### Scheduler mode
 
 This mode makes use of a CRON job to update the discussion status.
-[See this thread on how to configure the Flarum scheduler in your crontab](https://discuss.flarum.org/d/24118-setup-the-flarum-scheduler-using-cron)
+[See Flarum documentation to configure the Scheduler](https://docs.flarum.org/scheduler/).
 
 You can configure the frequency of the update through the extension settings.
 
